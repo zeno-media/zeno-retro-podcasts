@@ -2,11 +2,15 @@
 
 [![CI](https://github.com/zeno-media/zeno-retro-podcasts/actions/workflows/ci.yml/badge.svg)](https://github.com/zeno-media/zeno-retro-podcasts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Built with Zeno MCP](https://img.shields.io/badge/built%20with-Zeno%20MCP-1d4ed8.svg)](https://podcast-mcp.zenomedia.com/)
+[![Built with Zeno MCP](https://img.shields.io/badge/built%20with-Zeno%20MCP-1d4ed8.svg)](https://podcast-mcp.zenomedia.com/developers/?utm_source=github&utm_medium=readme&utm_campaign=zeno-retro-podcasts)
 
-Multi-creator podcast hosting. Creators sign up, create shows, upload episodes, publish them and get an RSS feed for Apple Podcasts, Spotify and the rest.
+**Launch your own podcast platform.** Creators sign up, create shows, upload episodes, publish them and get an RSS feed for Apple Podcasts, Spotify and the rest.
 
-![Zeno Retro Podcasts home page](docs/images/home.png)
+**[Try it live](https://zeno-retro-podcasts.netlify.app)** · [Run it yourself](#setup) · [Build your own on Zeno](https://podcast-mcp.zenomedia.com/developers/quickstart/?utm_source=github&utm_medium=readme&utm_campaign=zeno-retro-podcasts)
+
+[![Zeno Retro Podcasts home page](docs/images/home.png)](https://zeno-retro-podcasts.netlify.app)
+
+Zeno handles the audio hosting, feeds and stats. This app adds the experience on top: creator accounts, a dashboard and public show pages.
 
 - **Zeno** hosts the podcasts: audio, RSS feeds, publishing, distribution links and listener stats, through its REST API (`https://podcast-mcp.zenomedia.com/api/v1`, docs at `/swagger-ui/index.html`).
 - **Supabase** runs the app: auth (magic link + Google), which user owns which Zeno podcast, cached episode state, and a temporary Storage bucket for uploads.
@@ -18,7 +22,7 @@ Multi-creator podcast hosting. Creators sign up, create shows, upload episodes, 
 
 ## Do it with the Zeno MCP
 
-This app was built with the [Zeno MCP](https://podcast-mcp.zenomedia.com/), which lets an AI assistant host and manage real podcasts for you. You can do the main steps of this app just by asking, with no code:
+This app was built with the [Zeno MCP](https://podcast-mcp.zenomedia.com/developers/?utm_source=github&utm_medium=readme&utm_campaign=zeno-retro-podcasts), which lets an AI assistant host and manage real podcasts for you. You can do the main steps of this app just by asking, with no code:
 
 | Ask your assistant | Zeno MCP tools it can use |
 | --- | --- |
@@ -47,6 +51,33 @@ Open this repo in your assistant and try:
 > Using the Zeno MCP, look at my podcasts, then add a page to this app that compares downloads across all my shows.
 
 The app itself calls the Zeno REST API with a server-side key. The API client is in [`supabase/functions/_shared/zeno.ts`](supabase/functions/_shared/zeno.ts).
+
+## Setup
+
+You need Node.js 22, a [Supabase](https://supabase.com) project and the Supabase CLI.
+
+```bash
+git clone https://github.com/zeno-media/zeno-retro-podcasts.git
+cd zeno-retro-podcasts
+```
+
+1. **Supabase project.** Create one just for this app, then apply the migrations (`supabase link` + `supabase db push`, or the Supabase MCP).
+   - Auth → URL configuration: add `https://<your-site>/auth/callback` (and `http://localhost:3000/auth/callback`).
+   - Optional: enable the Google provider.
+   - Storage → Settings: raise the global upload size limit to fit episodes (the Free plan caps files at 50 MB; the bucket allows 500 MB).
+2. **Zeno key.** At [https://podcast-mcp.zenomedia.com/api-key](https://podcast-mcp.zenomedia.com/api-key?utm_source=github&utm_medium=readme&utm_campaign=zeno-retro-podcasts), with your project selected, an owner/admin creates a **full-access** key (publish and delete need it).
+3. **App env.** `cp .env.example .env.local` and fill it in (Supabase URL, publishable and secret keys, Zeno key, a random `WORKER_SECRET` such as `openssl rand -hex 32`). Then `npm install`.
+4. **Worker.** Deploy the function, then push its secrets into Vault (the worker reads them from there; no dashboard secrets needed):
+   ```bash
+   supabase functions deploy zeno-worker --no-verify-jwt
+   npm run sync:secrets
+   ```
+   pg_cron also needs the function URL in Vault (once per project):
+   ```sql
+   select vault.create_secret('https://<ref>.supabase.co/functions/v1/zeno-worker', 'zeno_worker_url');
+   ```
+5. **Run.** `npm run dev`. Email sign-in links land on `/auth/callback` (default template) or `/auth/confirm?token_hash=...` (token-hash template).
+6. **Netlify.** Set the same env vars on the site and deploy; add the site's `/auth/callback` to Supabase Auth redirect URLs.
 
 ## How it fits together
 
@@ -81,33 +112,6 @@ Next.js / pg_cron ──► Edge Function `zeno-worker`
 | `app/(app)/` | Signed-in dashboard: shows, episodes, analytics, settings |
 | `app/p/[slug]/` | Public show page with player |
 | `lib/` | Supabase clients, guards, Zeno wrapper, helpers |
-
-## Setup
-
-You need Node.js 22, a [Supabase](https://supabase.com) project and the Supabase CLI.
-
-```bash
-git clone https://github.com/zeno-media/zeno-retro-podcasts.git
-cd zeno-retro-podcasts
-```
-
-1. **Supabase project.** Create one just for this app, then apply the migrations (`supabase link` + `supabase db push`, or the Supabase MCP).
-   - Auth → URL configuration: add `https://<your-site>/auth/callback` (and `http://localhost:3000/auth/callback`).
-   - Optional: enable the Google provider.
-   - Storage → Settings: raise the global upload size limit to fit episodes (the Free plan caps files at 50 MB; the bucket allows 500 MB).
-2. **Zeno key.** At <https://podcast-mcp.zenomedia.com/api-key>, with your project selected, an owner/admin creates a **full-access** key (publish and delete need it).
-3. **App env.** `cp .env.example .env.local` and fill it in (Supabase URL, publishable and secret keys, Zeno key, a random `WORKER_SECRET` such as `openssl rand -hex 32`). Then `npm install`.
-4. **Worker.** Deploy the function, then push its secrets into Vault (the worker reads them from there; no dashboard secrets needed):
-   ```bash
-   supabase functions deploy zeno-worker --no-verify-jwt
-   npm run sync:secrets
-   ```
-   pg_cron also needs the function URL in Vault (once per project):
-   ```sql
-   select vault.create_secret('https://<ref>.supabase.co/functions/v1/zeno-worker', 'zeno_worker_url');
-   ```
-5. **Run.** `npm run dev`. Email sign-in links land on `/auth/callback` (default template) or `/auth/confirm?token_hash=...` (token-hash template).
-6. **Netlify.** Set the same env vars on the site and deploy; add the site's `/auth/callback` to Supabase Auth redirect URLs.
 
 ## Scripts
 
