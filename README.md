@@ -12,7 +12,7 @@ Multi-creator podcast hosting. Creators sign up, create shows, upload episodes, 
 - **Supabase** runs the app: auth (magic link + Google), which user owns which Zeno podcast, cached episode state, and a temporary Storage bucket for uploads.
 - **Next.js 16** (App Router, Tailwind 4) on **Netlify**.
 
-**Companion app:** [Zeno Retro Radio](https://github.com/zeno-media/zeno-retro-radio) turns these podcasts into 24/7 radio stations. It shares this app's database and worker, which is why the migrations here include radio tables.
+**Companion app:** [Zeno Podcast to Radio](https://github.com/zeno-media/zeno-podcast-to-radio) turns these podcasts into 24/7 radio stations. It shares this app's database and worker, which is why the migrations here include radio tables.
 
 ![A public show page built from demo data](docs/images/show.png)
 
@@ -92,7 +92,7 @@ cd zeno-retro-podcasts
 ```
 
 1. **Supabase project.** Create one, then apply the migrations (`supabase link` + `supabase db push`, or the Supabase MCP).
-   - Auth → URL configuration: add `https://<your-site>/auth/callback` (and `http://localhost:3000/auth/callback`; add port 3001 too if you run [Zeno Retro Radio](https://github.com/zeno-media/zeno-retro-radio)).
+   - Auth → URL configuration: add `https://<your-site>/auth/callback` (and `http://localhost:3000/auth/callback`; add port 3001 too if you run [Zeno Podcast to Radio](https://github.com/zeno-media/zeno-podcast-to-radio)).
    - Optional: enable the Google provider.
    - Storage → Settings: raise the global upload size limit to fit episodes (the Free plan caps files at 50 MB; the bucket allows 500 MB).
 2. **Zeno key.** At <https://podcast-mcp.zenomedia.com/api-key>, with your project selected, an owner/admin creates a **full-access** key (publish and delete need it).

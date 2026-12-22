@@ -13,4 +13,4 @@ npm run build
 ```
 
 - Never commit `.env.local` or real keys. If a key leaks, revoke it straight away.
-- [zeno-retro-radio](https://github.com/zeno-media/zeno-retro-radio) uses this database and worker, plus copies of `supabase/functions/_shared/`. Check that changes to those still work there.
+- [zeno-podcast-to-radio](https://github.com/zeno-media/zeno-podcast-to-radio) uses this database and worker, plus copies of `supabase/functions/_shared/`. Check that changes to those still work there.
