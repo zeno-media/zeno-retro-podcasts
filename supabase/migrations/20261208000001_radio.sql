@@ -1,4 +1,4 @@
--- Zeno Retro Radio: turn a podcast into a 24/7 radio station.
+-- Zeno Podcast to Radio: turn a podcast into a 24/7 radio station.
 -- A station is a Zeno station whose AutoDJ plays the podcast's episodes on
 -- shuffle. The Zeno Radio app creates stations; the zeno-worker uploads tracks;
 -- triggers here keep a show-based station in step with published episodes.

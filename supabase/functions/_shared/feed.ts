@@ -126,7 +126,7 @@ export async function fetchFeed(value: string, doFetch: typeof fetch = fetch): P
     const res = await doFetch(url, {
       signal: ctrl.signal,
       redirect: 'follow',
-      headers: { accept: 'application/rss+xml, application/xml, text/xml, */*', 'user-agent': 'ZenoRetroRadio/1.0' },
+      headers: { accept: 'application/rss+xml, application/xml, text/xml, */*', 'user-agent': 'ZenoPodcastToRadio/1.0' },
     })
     if (!res.ok || !res.body) throw new FeedError(`The feed answered ${res.status}`)
     const reader = res.body.getReader()
