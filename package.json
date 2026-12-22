@@ -1,0 +1,40 @@
+{
+  "name": "zeno-retro-podcasts",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sync:secrets": "node --env-file=.env.local scripts/sync-worker-secrets.mjs",
+    "seed": "node --env-file=.env.local scripts/seed-fake-data.mjs",
+    "seed:clean": "node --env-file=.env.local scripts/seed-fake-data.mjs --clean"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.8.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.88.0",
+    "next": "16.2.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "recharts": "^3.11.3",
+    "server-only": "^0.0.1",
+    "tus-js-client": "^4.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.4",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^3.2.7"
+  }
+}

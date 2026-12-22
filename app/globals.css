@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/*
+ * Zeno Retro Podcasts: 70s FM-radio / cassette look.
+ * Cream "paper", dark-brown ink, burnt orange, mustard and teal.
+ * Thick ink outlines with hard offset shadows; no blur.
+ * All text pairs below are >= 5:1 contrast; chart colors validated for both modes.
+ */
+:root {
+  --bg: #f4e9d4;
+  --surface: #fff8ec;
+  --surface-2: #efe0c3;
+  --border: #2a1b12;
+  --hairline: #dcc8a6;
+  --fg: #2a1b12;
+  --muted: #7a5c45;
+  --accent: #b5461a;
+  --accent-fg: #fff8ec;
+  --accent-soft: #f6d3b3;
+  --mustard: #e3a72f;
+  --on-mustard: #2a1b12;
+  --teal: #1f6f68;
+  --danger: #a8281e;
+  --success: #3b6e2a;
+  --warning: #8a5a0b;
+  --shadow: #2a1b12;
+  --dot: rgba(42, 27, 18, 0.07);
+  --chart-series: #c8501a;
+  --chart-grid: #e3d2b2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1510;
+    --surface: #2b2019;
+    --surface-2: #3a2b21;
+    --border: #e9d3ad;
+    --hairline: #4a382b;
+    --fg: #f6e7cc;
+    --muted: #c4a685;
+    --accent: #f08a4b;
+    --accent-fg: #1d1510;
+    --accent-soft: #4a2a17;
+    --mustard: #f0c05a;
+    --on-mustard: #2a1b12;
+    --teal: #5cc2b3;
+    --danger: #f2735f;
+    --success: #9bcf6e;
+    --warning: #f0c05a;
+    --shadow: #0b0806;
+    --dot: rgba(246, 231, 204, 0.05);
+    --chart-series: #e8692f;
+    --chart-grid: #4a382b;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-mustard: var(--mustard);
+  --color-on-mustard: var(--on-mustard);
+  --color-teal: var(--teal);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-retro-mono);
+  --font-display: var(--font-retro-display);
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: var(--fg);
+}
+
+::selection {
+  background: var(--mustard);
+  color: var(--on-mustard);
+}
+
+/* Hard offset shadow, the core of the look. */
+@utility retro-shadow {
+  box-shadow: 4px 4px 0 0 var(--shadow);
+}
+@utility retro-shadow-sm {
+  box-shadow: 2px 2px 0 0 var(--shadow);
+}
+
+/* Sunset stripes: orange, mustard, teal bands. */
+@utility retro-stripes {
+  background-image: linear-gradient(
+    to bottom,
+    var(--accent) 0 33.333%,
+    var(--mustard) 33.333% 66.666%,
+    var(--teal) 66.666% 100%
+  );
+}
+
+/* Small uppercase mono label, like a cassette J-card. */
+@utility eyebrow {
+  @apply font-mono text-[11px] font-medium tracking-[0.18em] uppercase;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-border px-4 py-2 text-sm font-semibold transition-[transform,box-shadow] duration-100 retro-shadow-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0_0_var(--shadow)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:translate-x-0 disabled:translate-y-0;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-accent-fg;
+}
+@utility btn-secondary {
+  @apply btn bg-surface text-fg hover:bg-surface-2;
+}
+@utility btn-danger {
+  @apply btn bg-surface text-danger hover:bg-danger/10;
+}
+@utility card {
+  @apply rounded-lg border-2 border-border bg-surface retro-shadow;
+}
+@utility input {
+  @apply w-full rounded-md border-2 border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-muted/70 focus:bg-[var(--surface)] focus:shadow-[3px_3px_0_0_var(--accent)];
+}
+@utility label {
+  @apply mb-1.5 block font-mono text-xs font-medium tracking-[0.12em] uppercase;
+}
+@utility hint {
+  @apply mt-1.5 text-xs text-muted;
+}

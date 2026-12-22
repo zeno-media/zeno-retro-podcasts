@@ -1,0 +1,13 @@
+# Minimal Supabase CLI config for this project (local dev + function deploys).
+project_id = "zeno-retro-podcasts"
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback", "http://localhost:3001/auth/callback"]
+
+[storage]
+file_size_limit = "500MiB"
+
+[functions.zeno-worker]
+# Called with a shared secret (x-worker-secret), not a user JWT.
+verify_jwt = false

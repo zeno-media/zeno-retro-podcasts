@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Next.js runtime (OpenNext adapter). Unpinned on purpose: Netlify keeps it current.
+# Needed explicitly for API/upload deploys, where auto-detection doesn't add it.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
