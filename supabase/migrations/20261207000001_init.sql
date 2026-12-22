@@ -117,6 +117,12 @@ create policy "episodes: owner reads" on public.episodes
     )
   );
 
+-- ---------------------------------------------------------------- access
+-- RLS above decides which rows; these decide which tables the API may touch.
+grant select on public.profiles, public.shows, public.episodes to authenticated;
+grant update on public.profiles to authenticated;
+grant all on public.profiles, public.shows, public.episodes to service_role;
+
 -- ---------------------------------------------------------------- updated_at
 create function public.touch_updated_at()
 returns trigger

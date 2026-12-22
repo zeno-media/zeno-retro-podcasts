@@ -3,7 +3,7 @@ project_id = "zeno-retro-podcasts"
 
 [auth]
 site_url = "http://localhost:3000"
-additional_redirect_urls = ["http://localhost:3000/auth/callback", "http://localhost:3001/auth/callback"]
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
 
 [storage]
 file_size_limit = "500MiB"
