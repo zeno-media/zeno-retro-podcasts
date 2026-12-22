@@ -1,6 +1,12 @@
 # Zeno Retro Podcasts
 
+[![CI](https://github.com/zeno-media/zeno-retro-podcasts/actions/workflows/ci.yml/badge.svg)](https://github.com/zeno-media/zeno-retro-podcasts/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Built with Zeno MCP](https://img.shields.io/badge/built%20with-Zeno%20MCP-1d4ed8.svg)](https://podcast-mcp.zenomedia.com/)
+
 Multi-creator podcast hosting. Creators sign up, create shows, upload episodes, publish them and get an RSS feed for Apple Podcasts, Spotify and the rest.
+
+![Zeno Retro Podcasts home page](docs/images/home.png)
 
 - **Zeno** hosts the podcasts: audio, RSS feeds, publishing, distribution links and listener stats, through its REST API (`https://podcast-mcp.zenomedia.com/api/v1`, docs at `/swagger-ui/index.html`).
 - **Supabase** runs the app: auth (magic link + Google), which user owns which Zeno podcast, cached episode state, and a temporary Storage bucket for uploads.
@@ -8,17 +14,39 @@ Multi-creator podcast hosting. Creators sign up, create shows, upload episodes, 
 
 **Companion app:** [Zeno Retro Radio](https://github.com/zeno-media/zeno-retro-radio) turns these podcasts into 24/7 radio stations. It shares this app's database and worker, which is why the migrations here include radio tables.
 
-## Build with the Zeno MCP
+![A public show page built from demo data](docs/images/show.png)
 
-This app was built with the [Zeno MCP](https://podcast-mcp.zenomedia.com/), which lets an AI assistant create and manage radio stations and podcasts. While running, the app calls the Zeno REST API with a server-side key.
+## Do it with the Zeno MCP
 
-To connect the MCP in Claude Code, then sign in with `/mcp`:
+This app was built with the [Zeno MCP](https://podcast-mcp.zenomedia.com/), which lets an AI assistant host and manage real podcasts for you. You can do the main steps of this app just by asking, with no code:
+
+| Ask your assistant | Zeno MCP tools it can use |
+| --- | --- |
+| "Create a podcast called Kitchen Stories." | `createPodcast` |
+| "Add an episode and give me a link to upload the audio." | `createPodcastEpisode`, `createUploadLink` |
+| "Publish it and give me the RSS feed." | `publishPodcastEpisode`, `getRssFeed` |
+| "Which podcast apps can I list it on?" | `listPodcastDistributionPlatforms` |
+| "How many downloads did I get this month?" | `getPodcastStatsPeriod` |
+
+### Connect it
+
+**Claude Code:** this repo includes the MCP config ([`.mcp.json`](.mcp.json)). Open the folder in Claude Code, approve the `zeno` server, then run `/mcp` to sign in. To add it to another project:
 
 ```bash
 claude mcp add --transport http zeno https://podcast-mcp.zenomedia.com/mcp
 ```
 
-For other assistants, add `https://podcast-mcp.zenomedia.com/mcp` as a remote MCP server. You can start in a free sandbox project, which has usage limits.
+**Other assistants:** add `https://podcast-mcp.zenomedia.com/mcp` as a remote MCP server and sign in when asked.
+
+You can start in a free sandbox project, which has usage limits. Deleting, publishing and buying need an extra confirmation step, so check what your assistant is about to do before you agree.
+
+### Then build on it
+
+Open this repo in your assistant and try:
+
+> Using the Zeno MCP, look at my podcasts, then add a page to this app that compares downloads across all my shows.
+
+The app itself calls the Zeno REST API with a server-side key. The API client is in [`supabase/functions/_shared/zeno.ts`](supabase/functions/_shared/zeno.ts).
 
 ## How it fits together
 
@@ -94,4 +122,4 @@ cd zeno-retro-podcasts
 
 ## License
 
-[MIT](LICENSE). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+[MIT](LICENSE). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems [privately](SECURITY.md).
